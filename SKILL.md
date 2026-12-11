@@ -173,6 +173,18 @@ schema and setup on a new machine.
   live swap, and snapshots separately. VM may be at `/System/Volumes/VM`; `du` can
   overcount APFS clones/shared blocks. A numerical match is not proof of Storage UI
   category membership. Do not double-count swap or hand-delete system/VM/Preboot files.
+## Operational notes (learned 2026-12-11)
+
+- Bind destructive cleanup to the exact reviewed manifest path and SHA-256. If execution
+  reports a digest mismatch, compare the referenced and approved manifests and verify the
+  exact candidate paths before correcting the reference; never replace the expected digest
+  just to make execution proceed.
+- Check open-file holders against each exact target and its descendants. An application
+  opening unrelated files in the target's parent directory is not evidence that a sibling
+  cleanup candidate is in use; inspect the resolved `lsof` paths and process arguments.
+- Before each deletion, revalidate path identity and the recovery copy (including tree hash
+  where applicable); after a batch, confirm target absence, recovery-source integrity, and
+  measured free-space change.
 
 ## Operational notes (learned 2026-08-29)
 
